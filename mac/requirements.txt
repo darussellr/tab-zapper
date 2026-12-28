@@ -1,0 +1,5 @@
+pyobjc-framework-Cocoa>=10; python_version >= "3.10"
+
+# Newer releases don't work with the Python 3.9 that comes with Apple's developer tools
+pyobjc-core>=10,<12; python_version < "3.10"
+pyobjc-framework-Cocoa>=10,<12; python_version < "3.10"

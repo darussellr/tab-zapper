@@ -1,0 +1,33 @@
+name: Mac
+on:
+  push:
+    paths: ["mac/**", "vivaldi-mod/**", ".github/workflows/mac.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install requirements
+        run: python3 -m venv .venv && .venv/bin/pip install -q -r mac/requirements.txt
+      - name: Logic
+        run: .venv/bin/python -m unittest discover -s mac/tests
+      - name: Card
+        run: .venv/bin/python mac/tests/check_card.py shots
+      - name: Same again with the Python that Apple ships
+        run: |
+          /usr/bin/python3 --version
+          /usr/bin/python3 -m venv .venv-apple && .venv-apple/bin/pip install -q -r mac/requirements.txt
+          .venv-apple/bin/python -m unittest discover -s mac/tests
+          .venv-apple/bin/python mac/tests/check_card.py /tmp/apple-shots
+      - name: Real Vivaldi
+        timeout-minutes: 6
+        run: bash mac/tests/check_vivaldi.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
