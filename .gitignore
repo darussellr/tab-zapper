@@ -1,0 +1,7 @@
+# Personal to each PC: settings, today's "keep" answers, and a log with tab titles
+config.json
+state.json
+*.log
+
+__pycache__/
+*.pyc
